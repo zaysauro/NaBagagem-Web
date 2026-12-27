@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { authFeedback } from "@/lib/auth-feedback";
 import Link from "next/link";
 
-export default function LoginForm() {
+export default function LoginForm({ next = "" }: { next?: string }) {
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -31,7 +31,7 @@ export default function LoginForm() {
         return;
       }
 
-      router.push("/dashboard");
+      router.push(next || "/dashboard");
       router.refresh();
     } catch {
       setError("Não foi possível conectar ao serviço de login. Tente novamente.");
@@ -84,7 +84,7 @@ export default function LoginForm() {
       </button>
       <p className="text-center text-sm text-neutral-600">
         Não tem conta?{" "}
-        <Link href="/cadastro" className="font-semibold text-neutral-950">
+        <Link href={next ? "/cadastro?next=" + encodeURIComponent(next) : "/cadastro"} className="font-semibold text-neutral-950">
           Criar conta
         </Link>
       </p>

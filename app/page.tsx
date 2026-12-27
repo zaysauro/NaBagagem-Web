@@ -1,22 +1,64 @@
 import Link from "next/link";
-import Image from "next/image";
-import { ArrowDown, ArrowRight, ArrowUpRight, Check, Compass, MapPin, Route, Luggage, Wallet, BookOpen, Globe2 } from "lucide-react";
-import styles from "./landing.module.css";
+import { ArrowRight } from "lucide-react";
+import { PublicShell, Poster, RoteiroCard, publicStyles as s } from "@/app/components/public/shell";
+import { ROTEIROS, getRoteiro } from "@/lib/content/roteiros";
+import { SITE_URL, absolute, jsonLd, pageMeta } from "@/lib/site";
 
-const features = [
- {icon:Route,number:"01",title:"Um roteiro com a sua cara.",text:"Organize lugares e atividades por dia. Veja o caminho no mapa e deixe espaço para o inesperado."},
- {icon:Luggage,number:"02",title:"Leve só o que importa.",text:"Monte suas malas, prepare o checklist e guarde os documentos da viagem no mesmo lugar."},
- {icon:Wallet,number:"03",title:"Os gastos, sem surpresas.",text:"Defina seu orçamento e acompanhe as despesas de cada viagem, separadas por moeda."},
+export const metadata = pageMeta({ title: "NaBagagem: roteiros de viagem prontos, dia a dia", description: "Roteiros de viagem grátis e prontos para usar no Brasil e no mundo. Copie, adapte e organize mapa, mala, gastos e reservas em um só lugar.", path: "/" });
+
+const WALL = ["rio-de-janeiro", "japao", "lencois-maranhenses", "paris", "salvador", "nova-york"];
+const FEATURED = ["fernando-de-noronha", "buenos-aires", "chapada-diamantina", "lisboa-e-porto", "gramado-e-canela", "cusco-e-machu-picchu", "roma", "foz-do-iguacu"];
+const TOOLS = [
+  ["Roteiro por dia", "Atividades com horário, lugar e reserva, no seu ritmo."],
+  ["Mapa e clima", "Veja os lugares no mapa e a previsão do destino antes de fechar a mala."],
+  ["Mala sem esquecimento", "Listas de bagagem que você reaproveita na próxima viagem."],
+  ["Gastos por moeda", "Defina um orçamento e acompanhe o que já foi, com câmbio."],
+  ["Viagem em grupo", "Convide quem vai junto para planejar no mesmo roteiro."],
+  ["Fotos e documentos", "Guarde comprovantes e lembranças dentro da própria viagem."],
 ];
-export default function Home(){return <main className={styles.page}>
- <a href="#conteudo" className="nbg-skip-link">Pular para o conteúdo</a>
- <header className={styles.header}><Link href="/" className={styles.brand} aria-label="NaBagagem, página inicial"><Compass aria-hidden="true" size={29}/><span>NaBagagem<span className={styles.brandDot}>.</span></span></Link><nav className={styles.nav} aria-label="Navegação principal"><a href="#como-funciona">Como funciona</a><a href="#descubra">Inspire-se</a></nav><div className={styles.headerActions}><Link href="/login">Entrar</Link><Link className={styles.smallButton} href="/cadastro">Criar conta <ArrowUpRight size={15} aria-hidden="true"/></Link></div></header>
- <section id="conteudo" className={styles.hero}><div className={styles.heroCopy}><p className={styles.eyebrow}><span/> PARA QUEM TEM O MUNDO NOS PLANOS</p><h1>A próxima história<br/> começa <em>na bagagem.</em></h1><p className={styles.lead}>Do primeiro “vamos?” à última lembrança.<br className={styles.desktopBreak}/> Planeje, organize e guarde suas viagens em um só lugar.</p><div className={styles.heroActions}><Link href="/cadastro" className={styles.button}>Planejar minha viagem <ArrowUpRight size={19} aria-hidden="true"/></Link><a href="#como-funciona" className={styles.textLink}>Conhecer o NaBagagem <ArrowDown size={16} aria-hidden="true"/></a></div><p className={styles.heroNote}><Check size={14} aria-hidden="true"/> Roteiro, bagagem e memórias. Tudo junto.</p></div>
- <div className={styles.heroVisual}><div className={styles.photoFrame}><Image src="/images/lake-journey.jpg" alt="Vista de um barco de madeira em um lago cercado por montanhas" fill priority sizes="(max-width: 800px) 100vw, 50vw" className={styles.heroImage}/><div className={styles.photoShade}/><span className={styles.photoTag}><MapPin size={13} aria-hidden="true"/> UM DESTINO. MIL POSSIBILIDADES.</span><div className={styles.photoCaption}><span>Vá onde você<br/>se sente vivo.</span><ArrowUpRight size={36} aria-hidden="true"/></div></div><div className={styles.routeCard}><div className={styles.routeIcon}><Route size={21} aria-hidden="true"/></div><div><small>SEU PRÓXIMO ROTEIRO</small><strong>Um dia de cada vez.</strong><span>Planejado por você. Vivido do seu jeito.</span></div><Check size={17} aria-hidden="true"/></div><div className={styles.stamp} aria-hidden="true"><Globe2 size={23}/><span>COLECIONE<br/>CAMINHOS</span></div></div></section>
- <div className={styles.ribbon}><span>ANTES, DURANTE E DEPOIS.</span><span><Route size={17} aria-hidden="true"/> Roteiros</span><span><Luggage size={17} aria-hidden="true"/> Bagagem</span><span><Wallet size={17} aria-hidden="true"/> Gastos</span><span><BookOpen size={17} aria-hidden="true"/> Memórias</span></div>
- <section id="como-funciona" className={styles.features}><div className={styles.sectionHead}><div><p className={styles.eyebrow}>MENOS ABAS ABERTAS. MAIS MUNDO.</p><h2>Uma viagem inteira.<br/><em>Um lugar para organizar.</em></h2></div><p>Passagens aqui, reservas ali, uma lista perdida nas notas. Reúna os detalhes e aproveite o que realmente fez você sair de casa.</p></div><div className={styles.featureGrid}>{features.map(({icon:Icon,number,title,text})=><article key={number} className={styles.feature}><div className={styles.featureTop}><Icon size={25} strokeWidth={1.5} aria-hidden="true"/><span>{number}</span></div><h3>{title}</h3><p>{text}</p></article>)}</div></section>
- <section className={styles.planner}><div className={styles.plannerCopy}><p className={styles.eyebrow}>DA IDEIA AO ITINERÁRIO</p><h2>O melhor plano<br/>é <em>o seu.</em></h2><p>Uma manhã sem pressa. Aquele café que você salvou. Um desvio que vale a pena. Dê um lugar para cada ideia no seu roteiro.</p><ul><li><Check size={17} aria-hidden="true"/> Destinos e atividades organizados por dia</li><li><Check size={17} aria-hidden="true"/> Convites para planejar com sua companhia</li><li><Check size={17} aria-hidden="true"/> Fotos e documentos junto da viagem</li></ul><Link href="/cadastro" className={styles.textLink}>Tirar uma viagem do papel <ArrowRight size={17} aria-hidden="true"/></Link></div><div className={styles.itinerary}><div className={styles.itineraryTop}><span>MEU ROTEIRO</span><small>Exemplo de planejamento</small></div><div className={styles.itineraryTitle}><div><h3>Uma semana no Japão</h3><p><MapPin size={13} aria-hidden="true"/> Kyoto · Nara · Tokyo</p></div><span className={styles.tripBadge}>7 dias</span></div><div className={styles.days}><span>Dia 01</span><span>Dia 02</span><span>Dia 03</span><span>Dia 04</span></div><div className={styles.timeline}>{[{time:"09:00",title:"Uma manhã em Higashiyama",detail:"Caminhar, explorar e se perder um pouco."},{time:"12:30",title:"Pausa para um ramen",detail:"Um sabor novo também é uma lembrança."},{time:"16:00",title:"O pôr do sol no templo",detail:"O último compromisso: aproveitar."}].map((item,i)=><div className={styles.timelineItem} key={item.time}><time>{item.time}</time><span className={styles.timelineDot}>{i+1}</span><div><strong>{item.title}</strong><p>{item.detail}</p></div></div>)}</div><div className={styles.itineraryBottom}><Check size={14} aria-hidden="true"/> Espaço para os planos. E para mudar de ideia.</div></div></section>
- <section id="descubra" className={styles.discovery}><div className={styles.discoveryPhoto}><Image src="/images/kyoto-journey.jpg" alt="Rua tradicional de Kyoto com um pagode ao fundo" fill sizes="(max-width: 800px) 100vw, 50vw"/><span><MapPin size={14} aria-hidden="true"/> Kyoto, Japão</span></div><div className={styles.discoveryCopy}><p className={styles.eyebrow}>O MUNDO CONTINUA CHAMANDO</p><h2>Seu próximo destino<br/>pode começar com<br/><em>uma boa história.</em></h2><p>Explore roteiros públicos, descubra lugares por outros olhares e encontre inspiração para a viagem que ainda vem.</p><Link className={styles.button} href="/descoberta">Explorar destinos <ArrowUpRight size={18} aria-hidden="true"/></Link></div></section>
- <section className={styles.finalCta}><Compass size={35} strokeWidth={1.3} aria-hidden="true"/><p className={styles.eyebrow}>BORA COLOCAR O PÉ NA ESTRADA?</p><h2>Tem muita vida<br/><em>lá fora.</em></h2><Link href="/cadastro" className={styles.lightButton}>Começar minha próxima história <ArrowUpRight size={18} aria-hidden="true"/></Link><p>Você escolhe o destino. A gente ajuda com os detalhes.</p></section>
- <footer className={styles.footer}><Link href="/" className={styles.brand}><Compass size={23} aria-hidden="true"/>NaBagagem.</Link><p>Planeje. Viva. Guarde.</p><div><Link href="/login">Entrar</Link><Link href="/cadastro">Criar conta</Link><a href="#conteudo">Voltar ao topo ↑</a></div></footer>
- </main>}
+const FAQ = [
+  ["O NaBagagem é gratuito?", "Sim. Ler os roteiros, montar o passaporte e fazer o quiz não exige conta. Criar uma conta para organizar suas viagens também é grátis."],
+  ["Posso mudar um roteiro pronto?", "Pode. Ao usar um roteiro, ele vira uma viagem sua: troque a ordem dos dias, apague paradas e inclua o que quiser."],
+  ["Funciona no celular?", "Funciona no navegador e pode ser instalado na tela inicial, como um aplicativo."],
+  ["Minhas viagens ficam públicas?", "Não. Toda viagem nasce privada, e só você decide se quer publicar."],
+];
+
+export default function Home() {
+  return <PublicShell>
+    <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd({ "@context": "https://schema.org", "@graph": [
+      { "@type": "Organization", "@id": SITE_URL + "/#org", name: "NaBagagem", url: SITE_URL, logo: absolute("/icons/512") },
+      { "@type": "WebSite", "@id": SITE_URL + "/#site", name: "NaBagagem", url: SITE_URL, inLanguage: "pt-BR", publisher: { "@id": SITE_URL + "/#org" } },
+      { "@type": "FAQPage", mainEntity: FAQ.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) },
+    ] })} />
+    <section className={`${s.wrap} ${s.hero}`}>
+      <div>
+        <h1>Escolha o roteiro. A mala é com você.</h1>
+        <p className={s.lead}>Viagens prontas, dia a dia, para o Brasil e o mundo. Leia de graça, copie para a sua conta e mude o que quiser.</p>
+        <div className={s.actions}><Link href="/roteiros" className={s.primary}>Ver roteiros <ArrowRight size={19} aria-hidden="true" /></Link><Link href="/quiz" className={s.secondary}>Não sei para onde ir</Link></div>
+      </div>
+      <div className={s.wall}>{WALL.map((slug) => <Link key={slug} href={`/roteiros/${slug}`} aria-label={getRoteiro(slug)!.title}><Poster slug={slug} /></Link>)}</div>
+    </section>
+
+    <section className={`${s.wrap} ${s.section}`}>
+      <div className={s.head}><div><h2>Para onde agora?</h2><p>Cada roteiro diz o que fazer em cada parte do dia, a melhor época e o que levar.</p></div><Link href="/roteiros">Todos os {ROTEIROS.length} roteiros</Link></div>
+      <div className={s.grid}>{FEATURED.map((slug) => <RoteiroCard key={slug} r={getRoteiro(slug)!} />)}</div>
+    </section>
+
+    <section className={`${s.band} ${s.section}`}><div className={s.wrap}>
+      <div><h2>Quantos países cabem no seu passaporte?</h2><p>Marque por onde você já passou, descubra quanto do mundo conhece e desafie os amigos com a sua imagem. Leva um minuto e não pede cadastro.</p><Link href="/passaporte" className={s.secondary}>Montar meu passaporte</Link></div>
+      <div className={s.stamps} aria-hidden="true">{["BR", "JP", "PT", "AR", "IT", "PE", "FR", "MA"].map((c) => <span key={c}>{c}</span>)}</div>
+    </div></section>
+
+    <section className={`${s.wrap} ${s.section} ${s.split}`}>
+      <div className={s.fan}><Poster slug="gramado-e-canela" /><Poster slug="cusco-e-machu-picchu" /><Poster slug="fernando-de-noronha" /></div>
+      <div><h2>Cinco perguntas, um destino</h2><p className={s.lead}>Mar ou montanha, casaco ou canga. Responda sem pensar muito e saia com um roteiro inteiro na mão.</p><Link href="/quiz" className={s.primary}>Fazer o quiz</Link></div>
+    </section>
+
+    <section className={`${s.tools} ${s.section}`}><div className={s.wrap}>
+      <div className={s.head}><div><h2>Da ideia ao embarque, na mesma aba</h2><p>Quando o roteiro vira viagem, o resto já está no lugar.</p></div><Link href="/cadastro" className={s.primary}>Criar conta grátis</Link></div>
+      <ul className={s.toolList}>{TOOLS.map(([title, text]) => <li key={title}><h3>{title}</h3><p>{text}</p></li>)}</ul>
+    </div></section>
+
+    <section className={`${s.wrap} ${s.section} ${s.faq}`}><h2>Antes de fechar a mala</h2><div>{FAQ.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></section>
+  </PublicShell>;
+}

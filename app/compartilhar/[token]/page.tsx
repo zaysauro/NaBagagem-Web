@@ -2,6 +2,9 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import SharedTripActions from "../../viagem/shared-trip-actions";
 
+// O link contém um token privado: nunca deve aparecer em buscadores.
+export const metadata = { title: "Viagem compartilhada", robots: { index: false, follow: false } };
+
 export default async function SharedTripPage({ params }: { params: Promise<{ token: string }> }) {
   const { token } = await params;
   const supabase = await createClient(token);

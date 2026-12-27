@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
+import { SITE_URL, jsonLd } from "@/lib/site";
 import ProfileActions from "./profile-actions";
 
 function initials(name: string | null) {
@@ -22,16 +23,16 @@ export async function generateMetadata({ params }: { params: Promise<{ username:
     .select("display_name,username,bio,avatar_url")
     .eq(isUuid ? "id" : "username", isUuid ? key : key.toLowerCase()).maybeSingle();
 
-  if (!profile) return { title: "Perfil não encontrado | NaBagagem" };
-  const title = (profile.display_name || "Viajante") + " | NaBagagem";
+  if (!profile) return { title: "Perfil não encontrado", robots: { index: false } };
+  const title = profile.display_name || "Viajante";
   const description = profile.bio || "Viagens, destinos e histórias de " + (profile.display_name || "um viajante") + " no NaBagagem.";
 
   return {
     title,
     description,
     alternates: { canonical: "/perfil/" + (profile.username || key) },
-    openGraph: { title, description, type: "profile", images: profile.avatar_url ? [profile.avatar_url] : [] },
-    twitter: { card: "summary_large_image", title, description, images: profile.avatar_url ? [profile.avatar_url] : [] },
+    openGraph: { title, description, type: "profile", images: [profile.avatar_url || "/og?t=home"] },
+    twitter: { card: "summary_large_image", title, description, images: [profile.avatar_url || "/og?t=home"] },
   };
 }
 
@@ -72,7 +73,7 @@ export default async function PublicProfile({ params }: { params: Promise<{ user
   const level = levelFor(score);
   const previous = score >= 250 ? 250 : score >= 100 ? 100 : score >= 30 ? 30 : 0;
   const progress = Math.min(100, Math.max(8, ((score - previous) / Math.max(1, level.next - previous)) * 100));
-  const publicUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://nabagagemweb.vercel.app") + "/perfil/" + (profile.username || key);
+  const publicUrl = (SITE_URL) + "/perfil/" + (profile.username || key);
 
   const structuredData = {
     "@context": "https://schema.org",
@@ -86,7 +87,7 @@ export default async function PublicProfile({ params }: { params: Promise<{ user
   return (
     <main className="min-h-screen bg-[#f4f1ea] px-4 pb-20 pt-6 sm:px-6">
       <div className="mx-auto max-w-6xl">
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(structuredData)} />
         <div className="mb-4 flex items-center justify-between">
           <Link href="/dashboard" className="text-sm font-bold text-neutral-500 hover:text-neutral-900">← NaBagagem</Link>
           <span className="rounded-full border border-black/10 bg-white/70 px-3 py-1.5 text-[10px] font-black uppercase tracking-[.18em] text-neutral-500">Passaporte digital</span>

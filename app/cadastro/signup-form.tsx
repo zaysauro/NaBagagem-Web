@@ -5,7 +5,7 @@ import { authFeedback, signupValidation } from "@/lib/auth-feedback";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
-export default function SignupForm() {
+export default function SignupForm({ next = "" }: { next?: string }) {
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -75,7 +75,7 @@ export default function SignupForm() {
           otp: code.trim(),
         });
         setMsg("E-mail confirmado! Redirecionando para o login...");
-        router.push("/login?verified=1");
+        router.push("/login?verified=1" + (next ? "&next=" + encodeURIComponent(next) : ""));
         router.refresh();
         return;
       }
@@ -91,7 +91,7 @@ export default function SignupForm() {
         name: name.trim(),
       });
       if (result.user && result.token) {
-        router.push("/dashboard");
+        router.push(next || "/dashboard");
         router.refresh();
         return;
       }
@@ -147,7 +147,7 @@ export default function SignupForm() {
         {loading ? "Aguarde..." : step === "verify" ? "Confirmar e-mail" : "Criar conta"}
       </button>
       <p className="text-center text-sm text-neutral-600">Já tem conta?{" "}
-        <Link href="/login" className="font-semibold text-neutral-950">Entrar</Link>
+        <Link href={next ? "/login?next=" + encodeURIComponent(next) : "/login"} className="font-semibold text-neutral-950">Entrar</Link>
       </p>
     </form>
   );
