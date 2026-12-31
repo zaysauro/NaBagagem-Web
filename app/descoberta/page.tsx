@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { PublicShell, RoteiroCard, Poster, publicStyles as s } from "@/app/components/public/shell";
+import { MapPin } from "lucide-react";
+import { PublicShell, RoteiroCard, publicStyles as s } from "@/app/components/public/shell";
 import { getCurrentUser } from "@/lib/neon/auth";
 import { createClient } from "@/lib/supabase/server";
 import { ROTEIROS } from "@/lib/content/roteiros";
@@ -23,9 +24,9 @@ export default async function DiscoverPage() {
   const trips = await publicTrips();
   return <PublicShell><div className={`${s.wrap} ${s.section}`} style={{ paddingTop: 24 }}>
     <h1>Alguém já fez esse caminho</h1><p className={s.lead} style={{ margin: "18px 0 40px" }}>Viagens publicadas por quem usa o NaBagagem. Leia sem conta; para copiar uma, basta entrar.</p>
-    {trips.length > 0 ? <div className={s.grid}>{trips.map((t, i) => <Link key={t.id} href={`/viagem/${t.id}`} className={s.card}>
+    {trips.length > 0 ? <div className={s.grid}>{trips.map((t) => <Link key={t.id} href={`/viagem/${t.id}`} className={s.card}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      {t.cover_url ? <img src={t.cover_url} alt="" className={s.cover} loading="lazy" /> : <Poster slug={ROTEIROS[i % ROTEIROS.length].slug} />}<h2>{t.title}</h2>{t.description && <p>{t.description.slice(0, 90)}</p>}</Link>)}</div>
+      {t.cover_url ? <img src={t.cover_url} alt="" className={s.cover} loading="lazy" /> : <div className={s.noCover} aria-hidden="true"><MapPin size={44} strokeWidth={1.6} /></div>}<h2>{t.title}</h2>{t.description && <p>{t.description.slice(0, 90)}</p>}</Link>)}</div>
       : <div className={s.empty}><div><h2>O primeiro roteiro pode ser o seu</h2><p>Ainda não há viagens publicadas por aqui. Organize a sua e, se quiser, publique para ajudar o próximo viajante.</p></div><Link href="/cadastro" className={s.primary}>Criar conta grátis</Link></div>}
     <section style={{ marginTop: 80 }}><div className={s.head}><h2>Enquanto isso, comece por um roteiro nosso</h2><Link href="/roteiros">Ver todos</Link></div><div className={s.grid}>{ROTEIROS.slice(0, 4).map((r) => <RoteiroCard key={r.slug} r={r} />)}</div></section>
   </div></PublicShell>;

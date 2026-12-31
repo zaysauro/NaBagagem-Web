@@ -36,7 +36,7 @@ export default function Home() {
         <p className={s.lead}>Viagens prontas, dia a dia, para o Brasil e o mundo. Leia de graça, copie para a sua conta e mude o que quiser.</p>
         <div className={s.actions}><Link href="/roteiros" className={s.primary}>Ver roteiros <ArrowRight size={19} aria-hidden="true" /></Link><Link href="/quiz" className={s.secondary}>Não sei para onde ir</Link></div>
       </div>
-      <div className={s.wall}>{WALL.map((slug) => <Link key={slug} href={`/roteiros/${slug}`} aria-label={getRoteiro(slug)!.title}><Poster slug={slug} /></Link>)}</div>
+      <div className={s.wall}>{WALL.map((slug) => <Link key={slug} href={`/roteiros/${slug}`} aria-label={getRoteiro(slug)!.title}><Poster slug={slug} priority sizes="(max-width: 800px) 30vw, 180px" /></Link>)}</div>
     </section>
 
     <section className={`${s.wrap} ${s.section}`}>

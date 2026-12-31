@@ -1,0 +1,858 @@
+{
+  "rio-de-janeiro": {
+    "cover": {
+      "file": "rio-de-janeiro-capa.jpg",
+      "width": 960,
+      "height": 1280,
+      "alt": "Pão de Açúcar e enseada de Botafogo vistos do Corcovado",
+      "author": "Dkoukoul",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Botafogo_and_the_Sugarloaf_mountain.JPG"
+    },
+    "days": [
+      {
+        "file": "rio-de-janeiro-dia-1.jpg",
+        "width": 1280,
+        "height": 854,
+        "alt": "Praia de Ipanema",
+        "author": "Matthias Bethke",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:20170823_Der_Strand_von_Ipanema.jpg"
+      },
+      {
+        "file": "rio-de-janeiro-dia-2.jpg",
+        "width": 1280,
+        "height": 854,
+        "alt": "Bondinho do Pão de Açúcar",
+        "author": "Diego Baravelli",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Bondinho_do_P%C3%A3o_de_A%C3%A7%C3%BAcar_by_Diego_Baravelli.jpg"
+      },
+      {
+        "file": "rio-de-janeiro-dia-3.jpg",
+        "width": 1280,
+        "height": 854,
+        "alt": "Aleia de palmeiras-imperiais no Jardim Botânico",
+        "author": "Gabrielkbr",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Jardim_Bot%C3%A2nico,_Rio_de_Janeiro.jpg"
+      },
+      {
+        "file": "rio-de-janeiro-dia-4.jpg",
+        "width": 1280,
+        "height": 854,
+        "alt": "Escadaria Selarón, na Lapa",
+        "author": "Donatas Dabravolskas",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Escadaria_Selar%C3%B3n_-_Rio_de_Janeiro_-_20240417062601.jpg"
+      }
+    ]
+  },
+  "salvador": {
+    "cover": {
+      "file": "salvador-capa.jpg",
+      "width": 960,
+      "height": 1280,
+      "alt": "Casario colorido do Pelourinho",
+      "author": "Mtvdanilo",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Pelourinho_-_21.7.2025.26.jpg"
+    },
+    "days": [
+      {
+        "file": "salvador-dia-1.jpg",
+        "width": 1280,
+        "height": 854,
+        "alt": "Elevador Lacerda, entre a Cidade Alta e a Cidade Baixa",
+        "author": "Sintegrity",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Elevador_Lacerda_-_Salvador_-_20250721125817.jpg"
+      },
+      {
+        "file": "salvador-dia-2.jpg",
+        "width": 1280,
+        "height": 854,
+        "alt": "Farol da Barra",
+        "author": "Donatas Dabravolskas",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Farol_da_Barra_-_Salvador_-_20250725055313.jpg"
+      },
+      {
+        "file": "salvador-dia-3.jpg",
+        "width": 1280,
+        "height": 854,
+        "alt": "Barco de passeio na Ilha dos Frades, na Baía de Todos-os-Santos",
+        "author": "Leandro Neumann Ciuffo",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Transporte_de_turistas_(8235592142).jpg"
+      },
+      {
+        "file": "salvador-dia-4.jpg",
+        "width": 1280,
+        "height": 854,
+        "alt": "Igreja do Senhor do Bonfim",
+        "author": "Paul R. Burley",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Igreja_de_Nosso_Senhor_do_Bonfim_Salvador_2021-7341.jpg"
+      }
+    ]
+  },
+  "lencois-maranhenses": {
+    "cover": {
+      "file": "lencois-maranhenses-capa.jpg",
+      "width": 960,
+      "height": 1280,
+      "alt": "Lagoas entre as dunas dos Lençóis Maranhenses",
+      "author": "Julius Dadalti",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Len%C3%A7%C3%B3is_Maranhenses_2018.jpg"
+    },
+    "days": [
+      {
+        "file": "lencois-maranhenses-dia-1.jpg",
+        "width": 1280,
+        "height": 854,
+        "alt": "Lagoa entre dunas em Barreirinhas",
+        "author": "Otávio Nogueira",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Barreirinhas-20_(53236327155).jpg"
+      },
+      {
+        "file": "lencois-maranhenses-dia-2.jpg",
+        "width": 1280,
+        "height": 854,
+        "alt": "Dunas e lagoa no Parque Nacional dos Lençóis Maranhenses",
+        "author": "Paulo Cattelan",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Parque_Nacional_dos_Len%C3%A7%C3%B3is_Maranhenses_Paulo_Cattelan_(03).jpg"
+      },
+      {
+        "file": "lencois-maranhenses-dia-3.jpg",
+        "width": 1280,
+        "height": 854,
+        "alt": "Povoado de Mandacaru, à beira do Rio Preguiças",
+        "author": "Biaman Prado/MTur",
+        "license": "Domínio público",
+        "licenseUrl": "",
+        "source": "https://commons.wikimedia.org/wiki/File:Biaman_Prado_Povoado_mandacaru%C2%B4_Barreirinhas_MA_(27050739228).jpg"
+      },
+      {
+        "file": "lencois-maranhenses-dia-4.jpg",
+        "width": 1280,
+        "height": 854,
+        "alt": "Dunas do Parque Nacional dos Lençóis Maranhenses",
+        "author": "Elvio Gusmão Santos",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Parque_Nacional_dos_Len%C3%A7%C3%B3is_Maranhenses_-_ELVIO_GUSM%C3%83O_(4).jpg"
+      }
+    ]
+  },
+  "chapada-diamantina": {
+    "cover": {
+      "file": "chapada-diamantina-capa.jpg",
+      "width": 884,
+      "height": 1179,
+      "alt": "Morrão, no Parque Nacional da Chapada Diamantina",
+      "author": "Jeilsonandrade",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Morr%C3%A3o,_no_Parque_Nacional_da_Chapada_Diamantina_-_Bahia_crop_2.jpg"
+    },
+    "days": [
+      {
+        "file": "chapada-diamantina-dia-1.jpg",
+        "width": 1280,
+        "height": 854,
+        "alt": "Centro histórico de Lençóis, na Bahia",
+        "author": "Patricialaraia",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Centro_hist%C3%B3rico_de_Len%C3%A7%C3%B3is_por_Patricia_Laraia5.jpg"
+      },
+      {
+        "file": "chapada-diamantina-dia-2.jpg",
+        "width": 1280,
+        "height": 854,
+        "alt": "Paisagem no Morro do Pai Inácio, em fim de tarde",
+        "author": "Adelano Lázaro",
+        "license": "Domínio público",
+        "licenseUrl": "",
+        "source": "https://commons.wikimedia.org/wiki/File:Paiinacio.jpg"
+      },
+      {
+        "file": "chapada-diamantina-dia-3.jpg",
+        "width": 1280,
+        "height": 854,
+        "alt": "Cachoeira da Fumaça",
+        "author": "Vic Paes",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Cachoeira_da_Fuma%C3%A7a_-_Chapada_Diamantina.JPG"
+      },
+      {
+        "file": "chapada-diamantina-dia-4.jpg",
+        "width": 1280,
+        "height": 854,
+        "alt": "Poço Encantado",
+        "author": "Carlos Perez Couto",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Po%C3%A7o_Encantada.jpg"
+      },
+      {
+        "file": "chapada-diamantina-dia-5.jpg",
+        "width": 1280,
+        "height": 854,
+        "alt": "Escorregador natural de pedra no Ribeirão do Meio",
+        "author": "Taypapas",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Ribeir%C3%A3o_do_Meio_com_escorregadeira.jpg"
+      }
+    ]
+  },
+  "gramado-e-canela": {
+    "cover": {
+      "file": "gramado-e-canela-capa.jpg",
+      "width": 960,
+      "height": 1280,
+      "alt": "Cascata do Caracol, em Canela",
+      "author": "Tiago Fioreze",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Caracol_falls_(2_April_2008).jpg"
+    },
+    "days": [
+      {
+        "file": "gramado-e-canela-dia-1.jpg",
+        "width": 1280,
+        "height": 854,
+        "alt": "Ônibus turístico no centro de Gramado",
+        "author": "Renato Soares/MTur",
+        "license": "Domínio público",
+        "licenseUrl": "",
+        "source": "https://commons.wikimedia.org/wiki/File:RenatoSoares_%C3%B4nibustur%C3%ADstico_Gramado_RS_(27030946738).jpg"
+      },
+      {
+        "file": "gramado-e-canela-dia-2.jpg",
+        "width": 1280,
+        "height": 854,
+        "alt": "Catedral de Nossa Senhora de Lourdes, em Canela",
+        "author": "Tiago Fioreze",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Catedral_Nossa_Senhora_de_Lourdes.JPG"
+      },
+      {
+        "file": "gramado-e-canela-dia-3.jpg",
+        "width": 1280,
+        "height": 854,
+        "alt": "Lago Negro, em Gramado",
+        "author": "Yeuxpapilon",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Lago_Negro_Gramado.jpg"
+      },
+      {
+        "file": "gramado-e-canela-dia-4.jpg",
+        "width": 1280,
+        "height": 854,
+        "alt": "Vinhedos no Vale dos Vinhedos, em Bento Gonçalves",
+        "author": "lethaargic",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Vignoble_de_la_Vale_dos_Vinhedos_Vin%C3%ADcola_Miolo.jpg"
+      }
+    ]
+  },
+  "fernando-de-noronha": {
+    "cover": {
+      "file": "fernando-de-noronha-capa.jpg",
+      "width": 646,
+      "height": 861,
+      "alt": "Baía dos Porcos e Morro Dois Irmãos",
+      "author": "Eduardo Muruci",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:EDUARDO_MURUCI_-_BAIA_DOS_PORCOS-(recorte).jpg"
+    },
+    "days": [
+      {
+        "file": "fernando-de-noronha-dia-1.jpg",
+        "width": 1280,
+        "height": 854,
+        "alt": "Fortaleza de Nossa Senhora dos Remédios",
+        "author": "Lúcio Antônio de Freitas Costa",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Fortaleza_de_Nossa_Senhora_dos_Rem%C3%A9dios.jpg"
+      },
+      {
+        "file": "fernando-de-noronha-dia-2.jpg",
+        "width": 1280,
+        "height": 854,
+        "alt": "Golfinhos no mar de Fernando de Noronha",
+        "author": "Cassinha Magalhães",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:GOLFINHOS.jpg"
+      },
+      {
+        "file": "fernando-de-noronha-dia-3.jpg",
+        "width": 1280,
+        "height": 854,
+        "alt": "Praia do Sancho vista do alto",
+        "author": "Hansfotos",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Fernando_de_Noronha-Praia_do_Sancho.jpg"
+      },
+      {
+        "file": "fernando-de-noronha-dia-4.jpg",
+        "width": 1280,
+        "height": 854,
+        "alt": "Baía do Sueste",
+        "author": "Nayara Felipe",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Ba%C3%ADa_Sueste.JPG"
+      },
+      {
+        "file": "fernando-de-noronha-dia-5.jpg",
+        "width": 1280,
+        "height": 854,
+        "alt": "Praia da Conceição",
+        "author": "dronepicr",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Amazing_conceicao_beach_on_Fernando_de_Noronha_island,_archipelago_-_Strand_(19068625116).jpg"
+      }
+    ]
+  },
+  "foz-do-iguacu": {
+    "cover": {
+      "file": "foz-do-iguacu-capa.jpg",
+      "width": 960,
+      "height": 1280,
+      "alt": "Pôr do sol nas Cataratas do Iguaçu",
+      "author": "SF Brit",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Sunset_over_Iguazu2.jpg"
+    },
+    "days": [
+      {
+        "file": "foz-do-iguacu-dia-1.jpg",
+        "width": 1280,
+        "height": 854,
+        "alt": "Quedas no Parque Nacional do Iguaçu, no Brasil",
+        "author": "Ulises Cabrera da Silva",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Parque_Nacional_do_Igua%C3%A7u_-_Ulises_Cabrera_da_Silva_15.jpg"
+      },
+      {
+        "file": "foz-do-iguacu-dia-2.jpg",
+        "width": 1280,
+        "height": 854,
+        "alt": "Cataratas do Iguaçu vistas do lado argentino",
+        "author": "Rorudak",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Cataratas_de_Iguaz%C3%BA_Octubre_2024.jpg"
+      },
+      {
+        "file": "foz-do-iguacu-dia-3.jpg",
+        "width": 1280,
+        "height": 854,
+        "alt": "Vista aérea da Usina de Itaipu",
+        "author": "International Hydropower Association (IHA)",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Itaipu_Aerea.jpg"
+      }
+    ]
+  },
+  "buenos-aires": {
+    "cover": {
+      "file": "buenos-aires-capa.jpg",
+      "width": 906,
+      "height": 1208,
+      "alt": "Caminito, no bairro de La Boca",
+      "author": "Luis Argerich",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Caminito_Farolito.jpg"
+    },
+    "days": [
+      {
+        "file": "buenos-aires-dia-1.jpg",
+        "width": 1280,
+        "height": 854,
+        "alt": "Casa Rosada, em frente à Plaza de Mayo",
+        "author": "Sandro Halank",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:2018-10-19_Buenos_Aires_by_Sandro_Halank%E2%80%93018.jpg"
+      },
+      {
+        "file": "buenos-aires-dia-2.jpg",
+        "width": 1280,
+        "height": 854,
+        "alt": "Livraria El Ateneo Grand Splendid",
+        "author": "Galio",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Buenos_Aires_-_Recoleta_-_El_Ateneo_ex_Grand_Splendid_1.JPG"
+      },
+      {
+        "file": "buenos-aires-dia-3.jpg",
+        "width": 1280,
+        "height": 854,
+        "alt": "Bar na Plaza Dorrego, em San Telmo",
+        "author": "Barcex",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Buenos_Aires_-_Plaza_Dorrego_-_20061204d.jpg"
+      },
+      {
+        "file": "buenos-aires-dia-4.jpg",
+        "width": 1280,
+        "height": 854,
+        "alt": "Ponte vermelha do Jardim Japonês",
+        "author": "Carlos Zito",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:ID_229_Jard%C3%ADn_Japones_5449.jpg"
+      }
+    ]
+  },
+  "cusco-e-machu-picchu": {
+    "cover": {
+      "file": "cusco-e-machu-picchu-capa.jpg",
+      "width": 957,
+      "height": 1276,
+      "alt": "Construções incas de Machu Picchu e o Huayna Picchu",
+      "author": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Machu_Picchu,_Per%C3%BA,_2015-07-30,_DD_47.JPG"
+    },
+    "days": [
+      {
+        "file": "cusco-e-machu-picchu-dia-1.jpg",
+        "width": 1280,
+        "height": 854,
+        "alt": "Templo do Sol em Pisac, no Vale Sagrado",
+        "author": "Bcasterline",
+        "license": "Domínio público",
+        "licenseUrl": "",
+        "source": "https://commons.wikimedia.org/wiki/File:Sun_Temple_at_Pisac,_Peru.jpg"
+      },
+      {
+        "file": "cusco-e-machu-picchu-dia-2.jpg",
+        "width": 1280,
+        "height": 854,
+        "alt": "Salineras de Maras",
+        "author": "Diego Delso",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Salineras_de_Maras,_Maras,_Per%C3%BA,_2015-07-30,_DD_12.JPG"
+      },
+      {
+        "file": "cusco-e-machu-picchu-dia-3.jpg",
+        "width": 1280,
+        "height": 854,
+        "alt": "Machu Picchu vista do alto",
+        "author": "Draceane",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Machu_Picchu,_2023_(012).jpg"
+      },
+      {
+        "file": "cusco-e-machu-picchu-dia-4.jpg",
+        "width": 1280,
+        "height": 854,
+        "alt": "Igreja da Companhia de Jesus, na Plaza de Armas de Cusco",
+        "author": "Draceane",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Cuzco,_Iglesia_de_la_Compa%C3%B1%C3%ADa_de_Jes%C3%BAs,_2023_(03).jpg"
+      },
+      {
+        "file": "cusco-e-machu-picchu-dia-5.jpg",
+        "width": 1280,
+        "height": 854,
+        "alt": "Muralha inca de Sacsayhuamán",
+        "author": "Diego Delso",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Sacsayhuam%C3%A1n,_Cusco,_Per%C3%BA,_2015-07-31,_DD_27.JPG"
+      }
+    ]
+  },
+  "lisboa-e-porto": {
+    "cover": {
+      "file": "lisboa-e-porto-capa.jpg",
+      "width": 960,
+      "height": 1280,
+      "alt": "Bonde amarelo em uma ladeira de Lisboa",
+      "author": "Travelinho",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Lisbon_3.jpg"
+    },
+    "days": [
+      {
+        "file": "lisboa-e-porto-dia-1.jpg",
+        "width": 1280,
+        "height": 854,
+        "alt": "Igreja de Santo Estêvão e telhados de Alfama, com o Tejo ao fundo",
+        "author": "Leandro Neumann Ciuffo",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Santo_Est%C3%AAv%C3%A3o_e_o_rio_Tejo_(6197363529)_(cropped).jpg"
+      },
+      {
+        "file": "lisboa-e-porto-dia-2.jpg",
+        "width": 1280,
+        "height": 854,
+        "alt": "Claustro do Mosteiro dos Jerónimos",
+        "author": "Kent Wang",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Views_of_the_cloisters_of_Mosteiro_dos_Jer%C3%B3nimos_8498.jpg"
+      },
+      {
+        "file": "lisboa-e-porto-dia-3.jpg",
+        "width": 1280,
+        "height": 854,
+        "alt": "Palácio da Pena, em Sintra",
+        "author": "Kent Wang",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Exterior_of_Pal%C3%A1cio_Nacional_da_Pena_0420.jpg"
+      },
+      {
+        "file": "lisboa-e-porto-dia-4.jpg",
+        "width": 1280,
+        "height": 854,
+        "alt": "Bonde 28 no Largo do Chiado",
+        "author": "Luiyo",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:2011-04-22_Portugal_393_-_Lisboa_(5695239709)_(cropped).jpg"
+      },
+      {
+        "file": "lisboa-e-porto-dia-5.jpg",
+        "width": 1280,
+        "height": 854,
+        "alt": "Barcos rabelos e a Ponte Dom Luís I, no Porto",
+        "author": "Kent Wang",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Rabelos_in_Cais_de_Gaia_with_Luiz_I_bridge_752.jpg"
+      },
+      {
+        "file": "lisboa-e-porto-dia-6.jpg",
+        "width": 1280,
+        "height": 854,
+        "alt": "Azulejos no salão da estação de São Bento",
+        "author": "Kent Wang",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:East_wall_(Great_hall_of_S%C3%A3o_Bento_train_station)_63.jpg"
+      },
+      {
+        "file": "lisboa-e-porto-dia-7.jpg",
+        "width": 1280,
+        "height": 854,
+        "alt": "Vinhedos no Vale do Douro",
+        "author": "Marco Varisco",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Douro_valley_(3913265326).jpg"
+      }
+    ]
+  },
+  "paris": {
+    "cover": {
+      "file": "paris-capa.jpg",
+      "width": 960,
+      "height": 1280,
+      "alt": "Torre Eiffel vista do Campo de Marte",
+      "author": "Benh LIEU SONG",
+      "license": "Domínio público",
+      "licenseUrl": "",
+      "source": "https://commons.wikimedia.org/wiki/File:Tour_Eiffel_Wikimedia_Commons_(cropped).jpg"
+    },
+    "days": [
+      {
+        "file": "paris-dia-1.jpg",
+        "width": 1280,
+        "height": 854,
+        "alt": "Fachada da Catedral de Notre-Dame, em foto de 2013",
+        "author": "P e z i",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Notre-Dame_de_Paris_2013-07-24.jpg"
+      },
+      {
+        "file": "paris-dia-2.jpg",
+        "width": 1280,
+        "height": 854,
+        "alt": "Museu do Louvre e Jardim das Tulherias vistos do alto",
+        "author": "dronepicr",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Louvre_Museum_from_the_Roue_de_Paris,_11_July_2016.jpg"
+      },
+      {
+        "file": "paris-dia-3.jpg",
+        "width": 1280,
+        "height": 854,
+        "alt": "Base da Torre Eiffel no Campo de Marte",
+        "author": "Demeester",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Paris_Eiffel_092.JPG"
+      },
+      {
+        "file": "paris-dia-4.jpg",
+        "width": 1280,
+        "height": 854,
+        "alt": "Basílica de Sacré-Cœur, em Montmartre",
+        "author": "Tonchino",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Le_sacre_coeur.jpg"
+      },
+      {
+        "file": "paris-dia-5.jpg",
+        "width": 1280,
+        "height": 854,
+        "alt": "Orangerie do Palácio de Versalhes",
+        "author": "Nono vlf",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_de_Versailles_(Orangerie).jpg"
+      }
+    ]
+  },
+  "roma": {
+    "cover": {
+      "file": "roma-capa.jpg",
+      "width": 960,
+      "height": 1280,
+      "alt": "Coliseu",
+      "author": "FeaturedPics",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Colosseo_2020.jpg"
+    },
+    "days": [
+      {
+        "file": "roma-dia-1.jpg",
+        "width": 1280,
+        "height": 854,
+        "alt": "Templo de Saturno, no Fórum Romano",
+        "author": "Marcok",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Foro_romano_tempio_Saturno_09feb08_01.jpg"
+      },
+      {
+        "file": "roma-dia-2.jpg",
+        "width": 1280,
+        "height": 854,
+        "alt": "Ponte Sant'Angelo e a Basílica de São Pedro ao fundo",
+        "author": "Rabax63",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:PonteSantAngeloRom.jpg"
+      },
+      {
+        "file": "roma-dia-3.jpg",
+        "width": 1280,
+        "height": 854,
+        "alt": "Fontana di Trevi",
+        "author": "NikonZ7II",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Trevi_Fountain_-_Roma_cropped.jpg"
+      },
+      {
+        "file": "roma-dia-4.jpg",
+        "width": 1280,
+        "height": 854,
+        "alt": "Templo de Esculápio, no lago da Villa Borghese",
+        "author": "Jean-Christophe BENOIST",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Rome-VillaBorghese-TempleEsculape.jpg"
+      }
+    ]
+  },
+  "japao": {
+    "cover": {
+      "file": "japao-capa.jpg",
+      "width": 960,
+      "height": 1280,
+      "alt": "Rua Yasaka-dori e o pagode Yasaka, em Quioto",
+      "author": "Basile Morin",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Yasaka-dori_early_morning_with_street_lanterns_and_the_Tower_of_Yasaka_(Hokan-ji_Temple),_Kyoto,_Japan.jpg"
+    },
+    "days": [
+      {
+        "file": "japao-dia-1.jpg",
+        "width": 1280,
+        "height": 854,
+        "alt": "Portão Hozomon do templo Senso-ji, em Asakusa",
+        "author": "Daniel L. Lu",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Hozomon_on_an_overcast_day_dllu.jpg"
+      },
+      {
+        "file": "japao-dia-2.jpg",
+        "width": 1280,
+        "height": 854,
+        "alt": "Cruzamento de Shibuya, em Tóquio",
+        "author": "Kakidai",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:2018_Shibuya_Crossing.jpg"
+      },
+      {
+        "file": "japao-dia-3.jpg",
+        "width": 1280,
+        "height": 854,
+        "alt": "Portão vermelho de Kabukicho, em Shinjuku",
+        "author": "Basile Morin",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Kabukicho_red_gate_and_colorful_neon_street_signs_at_night,_Shinjuku,_Tokyo,_Japan.jpg"
+      },
+      {
+        "file": "japao-dia-4.jpg",
+        "width": 1280,
+        "height": 854,
+        "alt": "Kiyomizu-dera entre folhas de outono, em Quioto",
+        "author": "Oilstreet",
+        "license": "CC BY 2.5",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.5/",
+        "source": "https://commons.wikimedia.org/wiki/File:Kiyomizu-dera_in_Kyoto-r.jpg"
+      },
+      {
+        "file": "japao-dia-5.jpg",
+        "width": 1280,
+        "height": 854,
+        "alt": "Corredor de portais torii em Fushimi Inari",
+        "author": "Basile Morin",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Torii_path_with_lantern_at_Fushimi_Inari_Taisha_Shrine,_Kyoto,_Japan.jpg"
+      },
+      {
+        "file": "japao-dia-6.jpg",
+        "width": 1280,
+        "height": 854,
+        "alt": "Salão do Grande Buda do Todai-ji, em Nara",
+        "author": "Wiiii",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:T%C5%8Ddai-ji_Kon-d%C5%8D.jpg"
+      },
+      {
+        "file": "japao-dia-7.jpg",
+        "width": 1280,
+        "height": 854,
+        "alt": "Kinkaku-ji, o Pavilhão Dourado",
+        "author": "Jaycangel",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Kinkaku-ji_the_Golden_Temple_in_Kyoto_overlooking_the_lake_-_high_rez.JPG"
+      }
+    ]
+  },
+  "nova-york": {
+    "cover": {
+      "file": "nova-york-capa.jpg",
+      "width": 960,
+      "height": 1280,
+      "alt": "Ponte de Manhattan vista da Washington Street, em DUMBO",
+      "author": "Superbass",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:2024-11-17-Manhattan_Bridge_Dumbo-0407.jpg"
+    },
+    "days": [
+      {
+        "file": "nova-york-dia-1.jpg",
+        "width": 1280,
+        "height": 854,
+        "alt": "Área de pedestres da Times Square",
+        "author": "Mariordo (Mario Roberto Durán Ortiz)",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:NYC_07_2012_Times_Square_4002.jpg"
+      },
+      {
+        "file": "nova-york-dia-2.jpg",
+        "width": 1280,
+        "height": 854,
+        "alt": "Conservatory Water, no Central Park",
+        "author": "Ingfbruno",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:2910-Central_Park-Conservatory_Pond.JPG"
+      },
+      {
+        "file": "nova-york-dia-3.jpg",
+        "width": 1280,
+        "height": 854,
+        "alt": "Vista aérea da Estátua da Liberdade e da Liberty Island",
+        "author": "Don Ramey Logan",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Liberty_Island_photo_Don_Ramey_Logan.jpg"
+      },
+      {
+        "file": "nova-york-dia-4.jpg",
+        "width": 1280,
+        "height": 854,
+        "alt": "Ponte do Brooklyn e o sul de Manhattan",
+        "author": "Kidfly182",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:View_from_the_Manhattan_Bridge_008.jpg"
+      },
+      {
+        "file": "nova-york-dia-5.jpg",
+        "width": 1280,
+        "height": 854,
+        "alt": "High Line, o parque suspenso",
+        "author": "Dansnguyen",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:High_Line_Park,_Section_1a.jpg"
+      }
+    ]
+  }
+}

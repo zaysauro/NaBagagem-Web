@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 import { PGlite } from '@electric-sql/pglite';
 import { ROTEIROS } from '../lib/content/roteiros.ts';
-import { posterSlugs } from '../lib/content/poster.ts';
+import { stat } from 'node:fs/promises';
+import { fotoSlugs, photosOf, dayPhoto } from '../lib/content/fotos.ts';
 import { QUESTIONS, quizResult } from '../lib/content/quiz.ts';
 import { CONTINENTS, encodePassport, parsePassport, passportStats } from '../lib/content/passaporte.ts';
 import { roteiroToTrip } from '../lib/content/roteiro-trip.ts';
@@ -11,15 +12,27 @@ import { persistTripImport } from '../lib/trip-import.ts';
 import { COUNTRY_CODES } from '../lib/countries.ts';
 import { safeNext, jsonLd } from '../lib/site.ts';
 
-test('every itinerary is complete, references real places and has its own poster',()=>{
+test('every itinerary is complete, references real places and has credited photos',()=>{
  assert.equal(new Set(ROTEIROS.map(r=>r.slug)).size,ROTEIROS.length);
- assert.deepEqual([...posterSlugs].sort(),ROTEIROS.map(r=>r.slug).sort());
+ assert.deepEqual([...fotoSlugs].sort(),ROTEIROS.map(r=>r.slug).sort());
  for(const r of ROTEIROS){
   assert.match(r.title,new RegExp(`${r.days.length} dias`),r.slug);
   assert.ok(r.summary.length<=240&&r.tips.length>=3&&r.faq.length>=2,r.slug);
   const used=new Set(r.days.flatMap(d=>d.stops.map(s=>s[3])).filter(i=>i!==undefined));
   assert.deepEqual([...used].sort(),r.places.map((_,i)=>i),r.slug+' places');
  }
+});
+test('every photo exists, is light and carries author, free licence and source',async()=>{
+ const all=ROTEIROS.flatMap(r=>photosOf(r.slug));
+ assert.equal(new Set(all.map(f=>f.source)).size,all.length,'repeated photo');
+ for(const f of all){
+  assert.ok(f.alt&&f.author&&f.width&&f.height,f.file);
+  assert.match(f.license,/^(CC0|CC BY(-SA)? \d\.\d|Domínio público)/,f.file);
+  assert.match(f.source,/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/,f.file);
+  if(f.license.startsWith('CC BY'))assert.match(f.licenseUrl,/^https:\/\/creativecommons\.org\/licenses\//,f.file);
+  const {size}=await stat(new URL('../public/fotos/'+f.file,import.meta.url));assert.ok(size>15000&&size<450000,f.file+' '+size);
+ }
+ for(const r of ROTEIROS)assert.equal(dayPhoto(r.slug,r.days.length),null,r.slug);
 });
 test('quiz honours the chosen region and can reach every destination',()=>{
  const seen=new Set();

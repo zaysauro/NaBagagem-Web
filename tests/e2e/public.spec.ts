@@ -31,7 +31,7 @@ test('quiz ends on a shareable destination', async ({ page }) => {
 });
 test('public pages carry unique metadata, valid JSON-LD and working share images', async ({ request }) => {
  const titles = new Set();
- for (const path of ['/', '/roteiros', '/roteiros/japao', '/passaporte', '/quiz', '/descoberta']) {
+ for (const path of ['/', '/roteiros', '/roteiros/japao', '/passaporte', '/quiz', '/descoberta', '/creditos']) {
   const html = await (await request.get(path)).text();
   titles.add(html.match(/<title>([^<]+)/)![1]);
   expect((html.match(/<h1/g) || []).length, path).toBe(1);
@@ -41,7 +41,7 @@ test('public pages carry unique metadata, valid JSON-LD and working share images
   const r = await request.get(new URL(image).pathname + new URL(image).search);
   expect(r.headers()['content-type'], path).toBe('image/png');
  }
- expect(titles.size).toBe(6);
+ expect(titles.size).toBe(7);
  expect((await request.get('/roteiros/nao-existe')).status()).toBe(404);
  expect((await request.get('/viagem/nao-existe')).status()).toBe(404);
  const map = await (await request.get('/sitemap.xml')).text();
@@ -57,4 +57,15 @@ test('legal drafts, account deletion and moderation stay guarded', async ({ page
  await expect(page.getByRole('link', { name: 'política de privacidade' })).toHaveAttribute('href', '/privacidade');
  expect((await request.post('/api/profile/delete', { data: { password: 'x' } })).status()).toBe(401);
  expect((await request.post('/api/moderation', { data: { action: 'remove' } })).status()).toBe(401);
+});
+
+test('as fotos carregam e trazem autor e licença', async ({ page }) => {
+ await page.goto('/roteiros/lisboa-e-porto');
+ const photos = page.locator('main figure img');
+ expect(await photos.count()).toBe(8);
+ for (const img of await photos.all()) {
+  await img.scrollIntoViewIfNeeded();
+  await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(100);
+ }
+ await expect(page.locator('main figure').getByRole('link', { name: /CC|Domínio/ }).first()).toBeVisible();
 });

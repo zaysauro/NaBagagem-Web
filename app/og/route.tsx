@@ -1,6 +1,8 @@
 import { ImageResponse } from "next/og";
 import { getRoteiro } from "@/lib/content/roteiros";
-import { posterDataUri } from "@/lib/content/poster";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
+import { coverOf } from "@/lib/content/fotos";
 import { SITE_URL } from "@/lib/site";
 import { parsePassport, passportStats } from "@/lib/content/passaporte";
 
@@ -11,7 +13,9 @@ const bold = (px: number, color: string) => ({ WebkitTextStrokeWidth: px, Webkit
 const cache = { "Cache-Control": "public, max-age=86400, s-maxage=604800, stale-while-revalidate=604800" };
 
 // Só aceita valores conhecidos (slug e códigos de país): ninguém consegue gerar imagem com texto próprio.
-export function GET(request: Request) {
+const photo = async (slug: string) => "data:image/jpeg;base64," + (await readFile(join(process.cwd(), "public/fotos", coverOf(slug).file))).toString("base64");
+
+export async function GET(request: Request) {
   const q = new URL(request.url).searchParams;
   const type = q.get("t"), story = q.get("f") === "story";
   const size = story ? { width: 1080, height: 1920 } : { width: 1200, height: 630 };
@@ -34,24 +38,26 @@ export function GET(request: Request) {
   }
 
   if (roteiro) {
-    const quiz = type === "quiz";
+    const quiz = type === "quiz", src = await photo(roteiro.slug), credit = coverOf(roteiro.slug);
     return new ImageResponse(
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: story ? "column" : "row", background: "#fff", color: INK }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img alt="" src={posterDataUri(roteiro.slug)} width={story ? 1080 : 480} height={story ? 1180 : 630} style={{ objectFit: "cover" }} />
+        <img alt="" src={src} width={story ? 1080 : 480} height={story ? 1080 : 630} style={{ objectFit: "cover" }} />
         <div style={{ display: "flex", flex: 1, flexDirection: "column", justifyContent: "space-between", padding: story ? "64px 80px 130px" : "54px 56px" }}>
           <div style={{ display: "flex", fontSize: story ? 44 : 30, color: GREEN }}>{quiz ? "Meu próximo destino é" : "Roteiro pronto, dia a dia"}</div>
           <div style={{ display: "flex", fontSize: story ? 110 : 76, lineHeight: 1.05, letterSpacing: -2, ...bold(3, INK) }}>{quiz ? roteiro.name : roteiro.title}</div>
           {story && <div style={{ display: "flex", fontSize: 38, color: GREEN }}>{HOST}</div>}
+          <div style={{ display: "flex", fontSize: story ? 24 : 17, color: "#52666a" }}>{`Foto: ${credit.author} (${credit.license})`}</div>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>{brand}<div style={{ display: "flex", background: YELLOW, padding: "10px 20px", borderRadius: 8, fontSize: story ? 36 : 24 }}>{quiz ? "Qual é o seu?" : `${roteiro.days.length} dias`}</div></div>
         </div>
       </div>, { ...size, headers: cache });
   }
 
+  const slugs = ["japao", "rio-de-janeiro"], photos = await Promise.all(slugs.map(photo));
   return new ImageResponse(
     <div style={{ width: "100%", height: "100%", display: "flex", background: "#fff", color: INK }}>
-      <div style={{ display: "flex", flex: 1, flexDirection: "column", justifyContent: "space-between", padding: "56px" }}>{brand}<div style={{ display: "flex", fontSize: 76, lineHeight: 1.05, letterSpacing: -2, ...bold(3, INK) }}>Escolha o roteiro. A mala é com você.</div><div style={{ display: "flex", fontSize: 28, color: GREEN }}>Roteiros prontos, dia a dia, grátis</div></div>
+      <div style={{ display: "flex", flex: 1, flexDirection: "column", justifyContent: "space-between", padding: "56px" }}>{brand}<div style={{ display: "flex", fontSize: 76, lineHeight: 1.05, letterSpacing: -2, ...bold(3, INK) }}>Escolha o roteiro. A mala é com você.</div><div style={{ display: "flex", flexDirection: "column", gap: 14 }}><div style={{ display: "flex", fontSize: 28, color: GREEN }}>Roteiros prontos, dia a dia, grátis</div><div style={{ display: "flex", fontSize: 17, color: "#52666a" }}>{`Fotos: ${slugs.map((s) => `${coverOf(s).author} (${coverOf(s).license})`).join(" e ")}`}</div></div></div>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      {["japao", "rio-de-janeiro"].map((s) => <img key={s} alt="" src={posterDataUri(s)} width={290} height={630} style={{ objectFit: "cover" }} />)}
+      {photos.map((src, i) => <img key={i} alt="" src={src} width={290} height={630} style={{ objectFit: "cover" }} />)}
     </div>, { ...size, headers: cache });
 }
