@@ -1,5 +1,6 @@
 "use client";
 
+import { LEGAL_VISIBLE } from "@/lib/legal";
 import { FormEvent, useState } from "react";
 import { authFeedback, signupValidation } from "@/lib/auth-feedback";
 import Link from "next/link";
@@ -118,6 +119,7 @@ export default function SignupForm({ next = "" }: { next?: string }) {
           <label className="block text-sm font-medium">E-mail<input name="email" autoComplete="email" autoCapitalize="none" spellCheck={false} required type="email" aria-label="E-mail" placeholder="E-mail" value={email} onChange={(e) => setEmail(e.target.value)} className="mt-2 w-full rounded-xl border px-4 py-3" /></label>
           <label className="block text-sm font-medium">Senha<input name="password" autoComplete="new-password" aria-describedby="password-help" required minLength={8} maxLength={128} type="password" aria-label="Senha" placeholder="Senha" value={password} onChange={(e) => setPassword(e.target.value)} className="mt-2 w-full rounded-xl border px-4 py-3" /></label>
           <p id="password-help" className="text-xs text-neutral-500">Use pelo menos 8 caracteres.</p>
+          {LEGAL_VISIBLE && <p className="text-sm text-neutral-600">Ao criar a conta, você aceita os <Link href="/termos" target="_blank" className="underline">termos de uso</Link> e confirma que leu a <Link href="/privacidade" target="_blank" className="underline">política de privacidade</Link>.</p>}
         </>
       ) : (
         <>

@@ -50,6 +50,17 @@ async function inTransaction<T>(client: Client, operation: () => Promise<T>): Pr
   }
 }
 
+/** Runs as the database owner, bypassing RLS: callers must authorize the user first. */
+export async function ownerTransaction<T>(actorId: string, operation: (client: Client) => Promise<T>): Promise<T> {
+  const client = await ownerPool().connect();
+  try {
+    return await inTransaction(client, async () => {
+      await client.query("select set_config('app.user_id',$1,true)", [actorId]);
+      return operation(client);
+    });
+  } finally { client.release(); }
+}
+
 async function lockPath(client: Client, path: string) {
   return (await client.query("select pg_try_advisory_xact_lock(hashtextextended('nabagagem-storage:'||$1,0)) as locked", [path])).rows[0]?.locked === true;
 }

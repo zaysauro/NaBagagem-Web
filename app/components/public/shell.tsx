@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Bricolage_Grotesque, Figtree } from "next/font/google";
+import { LEGAL_VISIBLE } from "@/lib/legal";
 import { posterSvg } from "@/lib/content/poster";
 import { TAG_LABEL, type Roteiro } from "@/lib/content/roteiros";
 import s from "./public.module.css";
@@ -21,7 +22,7 @@ export function PublicShell({ children }: { children: ReactNode }) {
     <main id="conteudo">{children}</main>
     <footer className={s.footer}>
       <div><p className={s.brand}><BagMark />NaBagagem</p><p>Roteiros prontos e um lugar para planejar, viver e guardar as suas viagens.</p></div>
-      <nav aria-label="Rodapé">{NAV.map(([href, label]) => <Link key={href} href={href}>{label}</Link>)}<Link href="/login">Entrar</Link><Link href="/cadastro">Criar conta</Link></nav>
+      <nav aria-label="Rodapé">{NAV.map(([href, label]) => <Link key={href} href={href}>{label}</Link>)}<Link href="/login">Entrar</Link><Link href="/cadastro">Criar conta</Link>{LEGAL_VISIBLE && <><Link href="/privacidade">Privacidade</Link><Link href="/termos">Termos de uso</Link></>}</nav>
     </footer>
   </div>;
 }

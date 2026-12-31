@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { createClient } from "@/lib/supabase/server";
 import { ROTEIROS } from "@/lib/content/roteiros";
+import { LEGAL_READY } from "@/lib/legal";
 import { SITE_URL } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
@@ -12,6 +13,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: SITE_URL + "/passaporte", changeFrequency: "monthly", priority: .8 },
     { url: SITE_URL + "/quiz", changeFrequency: "monthly", priority: .7 },
     { url: SITE_URL + "/descoberta", changeFrequency: "daily", priority: .6 },
+    ...(LEGAL_READY ? ["/privacidade", "/termos"].map((path) => ({ url: SITE_URL + path, changeFrequency: "yearly" as const, priority: .2 })) : []),
   ];
   // Se o banco falhar, os roteiros editoriais continuam no sitemap.
   try {

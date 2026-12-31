@@ -48,3 +48,13 @@ test('public pages carry unique metadata, valid JSON-LD and working share images
  expect(map).toContain('/roteiros/japao'); expect(map).not.toContain('&s=');
  expect((await request.post('/api/trips/from-roteiro', { data: { slug: 'roma' } })).status()).toBe(401);
 });
+test('legal drafts, account deletion and moderation stay guarded', async ({ page, request }) => {
+ for (const [path, title] of [['/privacidade', 'Política de privacidade'], ['/termos', 'Termos de uso']]) {
+  await page.goto(path);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(title);
+ }
+ await page.goto('/cadastro');
+ await expect(page.getByRole('link', { name: 'política de privacidade' })).toHaveAttribute('href', '/privacidade');
+ expect((await request.post('/api/profile/delete', { data: { password: 'x' } })).status()).toBe(401);
+ expect((await request.post('/api/moderation', { data: { action: 'remove' } })).status()).toBe(401);
+});
