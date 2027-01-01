@@ -1,0 +1,32 @@
+name: Site no ar
+# Confere o site publicado a cada 6 horas. Se falhar, o GitHub avisa por e-mail.
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+permissions: {}
+jobs:
+  conferir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      SITE: https://nasbagagens.sistemakumo.com.br
+    steps:
+      - name: Páginas, imagem de compartilhamento e proteção das APIs
+        run: |
+          falhas=0
+          get() { curl -sS -m 30 --retry 2 --retry-all-errors "$@"; }
+          confere() {
+            codigo=$(get -o /dev/null -w '%{http_code}' "$SITE$1" || true)
+            echo "$codigo (esperado $2) $1"
+            [ "$codigo" = "$2" ] || falhas=$((falhas + 1))
+          }
+          for p in $(get "$SITE/sitemap.xml" | grep -oE '<loc>[^<]+' | sed -E 's#<loc>https?://[^/]+##; s#^$#/#' | sort -u) /login /cadastro /robots.txt '/og?t=home' /fotos/japao-capa.jpg; do confere "$p" 200; done
+          confere /api/trips 401
+          confere /api/cron/storage-cleanup 401
+          n=$(get "$SITE/sitemap.xml" | grep -o '<loc>' | wc -l)
+          echo "sitemap: $n endereços"
+          [ "$n" -ge 19 ] || falhas=$((falhas + 1))
+          get "$SITE/roteiros" | grep -q 'NaBagagem' || { echo 'conteúdo inesperado em /roteiros'; falhas=$((falhas + 1)); }
+          echo "falhas: $falhas"
+          [ "$falhas" -eq 0 ]
