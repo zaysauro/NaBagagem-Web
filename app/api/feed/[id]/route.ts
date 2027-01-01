@@ -1,3 +1,4 @@
+import { cleanupDeletedObjects } from "@/lib/neon/storage-cleanup";
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 
@@ -50,7 +51,7 @@ export async function POST(request:Request,{params}:{params:Promise<{id:string}>
   if(action==="report"){
     const reason=String(body.reason||"").trim();
     if(!reason)return NextResponse.json({error:"Informe o motivo da denúncia."},{status:400});
-    const {error}=await supabase.from("feed_reports").upsert({post_id:id,user_id:user.id,reason});
+    const {error}=await supabase.from("feed_reports").upsert({post_id:id,user_id:user.id,reason:reason.slice(0,1000)});
     if(error)return NextResponse.json({error:error.message},{status:400});
     return NextResponse.json({reported:true});
   }
@@ -91,5 +92,6 @@ export async function DELETE(request:Request,{params}:{params:Promise<{id:string
   if(post.user_id!==user.id)return NextResponse.json({error:"Sem permissão."},{status:403});
   const {error}=await supabase.from("feed_posts").delete().eq("id",id);
   if(error)return NextResponse.json({error:error.message},{status:400});
+  await cleanupDeletedObjects();
   return NextResponse.json({deleted:true});
 }

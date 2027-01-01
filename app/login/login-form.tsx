@@ -2,9 +2,10 @@
 
 import { FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
+import { authFeedback } from "@/lib/auth-feedback";
 import Link from "next/link";
 
-export default function LoginForm() {
+export default function LoginForm({ next = "" }: { next?: string }) {
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -18,22 +19,22 @@ export default function LoginForm() {
     setError("");
 
     try {
-      const response = await fetch("/api/auth/login", {
+      const response = await fetch("/api/auth/sign-in/email", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password }),
+        body: JSON.stringify({ email: email.trim(), password }),
       });
       const result = await response.json();
 
       if (!response.ok) {
-        setError(result.error || "Erro ao entrar.");
+        setError(authFeedback(result,"login",response.status));
         return;
       }
 
-      router.push("/dashboard");
+      router.push(next || "/dashboard");
       router.refresh();
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Erro de conexão.");
+    } catch {
+      setError("Não foi possível conectar ao serviço de login. Tente novamente.");
     } finally {
       setLoading(false);
     }
@@ -44,7 +45,8 @@ export default function LoginForm() {
       <input
         required
         type="email"
-        placeholder="E-mail"
+        autoComplete="email" autoCapitalize="none" spellCheck={false}
+        aria-label="E-mail" placeholder="E-mail"
         value={email}
         onChange={(e) => setEmail(e.target.value)}
         className="w-full rounded-xl border px-4 py-3"
@@ -52,9 +54,9 @@ export default function LoginForm() {
       <div>
         <input
           required
-          minLength={6}
+          autoComplete="current-password"
           type="password"
-          placeholder="Senha"
+          aria-label="Senha" placeholder="Senha"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           className="w-full rounded-xl border px-4 py-3"
@@ -82,7 +84,7 @@ export default function LoginForm() {
       </button>
       <p className="text-center text-sm text-neutral-600">
         Não tem conta?{" "}
-        <Link href="/cadastro" className="font-semibold text-neutral-950">
+        <Link href={next ? "/cadastro?next=" + encodeURIComponent(next) : "/cadastro"} className="font-semibold text-neutral-950">
           Criar conta
         </Link>
       </p>

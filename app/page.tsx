@@ -1,102 +1,64 @@
 import Link from "next/link";
-import { ArrowRight, CalendarDays, Compass, Map, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { PublicShell, Poster, RoteiroCard, publicStyles as s } from "@/app/components/public/shell";
+import { ROTEIROS, getRoteiro } from "@/lib/content/roteiros";
+import { SITE_URL, absolute, jsonLd, pageMeta } from "@/lib/site";
 
-const cards = [
-  { icon: CalendarDays, k: "01", title: "Planeje sem perder a viagem", text: "Dias, horários, lugares, reservas, mapa, clima, gastos e checklist convivem no mesmo roteiro." },
-  { icon: Compass, k: "02", title: "Guarde como um caderno", text: "Fotos, notas e lugares ficam organizados pela história da viagem — não por um feed infinito." },
-  { icon: Map, k: "03", title: "Encontre quem já esteve lá", text: "Marque destinos que quer conhecer e descubra roteiros públicos de outros viajantes." },
+export const metadata = pageMeta({ title: "NaBagagem: roteiros de viagem prontos, dia a dia", description: "Roteiros de viagem grátis e prontos para usar no Brasil e no mundo. Copie, adapte e organize mapa, mala, gastos e reservas em um só lugar.", path: "/" });
+
+const WALL = ["rio-de-janeiro", "japao", "lencois-maranhenses", "paris", "salvador", "nova-york"];
+const FEATURED = ["fernando-de-noronha", "buenos-aires", "chapada-diamantina", "lisboa-e-porto", "gramado-e-canela", "cusco-e-machu-picchu", "roma", "foz-do-iguacu"];
+const TOOLS = [
+  ["Roteiro por dia", "Atividades com horário, lugar e reserva, no seu ritmo."],
+  ["Mapa e clima", "Veja os lugares no mapa e a previsão do destino antes de fechar a mala."],
+  ["Mala sem esquecimento", "Listas de bagagem que você reaproveita na próxima viagem."],
+  ["Gastos por moeda", "Defina um orçamento e acompanhe o que já foi, com câmbio."],
+  ["Viagem em grupo", "Convide quem vai junto para planejar no mesmo roteiro."],
+  ["Fotos e documentos", "Guarde comprovantes e lembranças dentro da própria viagem."],
+];
+const FAQ = [
+  ["O NaBagagem é gratuito?", "Sim. Ler os roteiros, montar o passaporte e fazer o quiz não exige conta. Criar uma conta para organizar suas viagens também é grátis."],
+  ["Posso mudar um roteiro pronto?", "Pode. Ao usar um roteiro, ele vira uma viagem sua: troque a ordem dos dias, apague paradas e inclua o que quiser."],
+  ["Funciona no celular?", "Funciona no navegador e pode ser instalado na tela inicial, como um aplicativo."],
+  ["Minhas viagens ficam públicas?", "Não. Toda viagem nasce privada, e só você decide se quer publicar."],
 ];
 
 export default function Home() {
-  return (
-    <main className="min-h-screen overflow-hidden bg-[#f4f1ea] text-neutral-950">
-      <a href="#conteudo" className="nbg-skip-link">Pular para o conteúdo</a>
+  return <PublicShell>
+    <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd({ "@context": "https://schema.org", "@graph": [
+      { "@type": "Organization", "@id": SITE_URL + "/#org", name: "NaBagagem", url: SITE_URL, logo: absolute("/icons/512") },
+      { "@type": "WebSite", "@id": SITE_URL + "/#site", name: "NaBagagem", url: SITE_URL, inLanguage: "pt-BR", publisher: { "@id": SITE_URL + "/#org" } },
+      { "@type": "FAQPage", mainEntity: FAQ.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) },
+    ] })} />
+    <section className={`${s.wrap} ${s.hero}`}>
+      <div>
+        <h1>Escolha o roteiro. A mala é com você.</h1>
+        <p className={s.lead}>Viagens prontas, dia a dia, para o Brasil e o mundo. Leia de graça, copie para a sua conta e mude o que quiser.</p>
+        <div className={s.actions}><Link href="/roteiros" className={s.primary}>Ver roteiros <ArrowRight size={19} aria-hidden="true" /></Link><Link href="/quiz" className={s.secondary}>Não sei para onde ir</Link></div>
+      </div>
+      <div className={s.wall}>{WALL.map((slug) => <Link key={slug} href={`/roteiros/${slug}`} aria-label={getRoteiro(slug)!.title}><Poster slug={slug} priority sizes="(max-width: 800px) 30vw, 180px" /></Link>)}</div>
+    </section>
 
-      <section className="relative min-h-[92vh] overflow-hidden px-5 pb-16 pt-8 sm:px-8 lg:px-12">
-        <div aria-hidden="true" className="nbg-drift pointer-events-none absolute -right-40 -top-48 h-[42rem] w-[42rem] rounded-full bg-[radial-gradient(circle,#cfc5ae,transparent_65%)] opacity-80" />
-        <div aria-hidden="true" className="nbg-float pointer-events-none absolute left-[8%] top-[38%] hidden h-36 w-36 rounded-[2rem] border border-black/10 bg-white/40 backdrop-blur-xl sm:block" />
+    <section className={`${s.wrap} ${s.section}`}>
+      <div className={s.head}><div><h2>Para onde agora?</h2><p>Cada roteiro diz o que fazer em cada parte do dia, a melhor época e o que levar.</p></div><Link href="/roteiros">Todos os {ROTEIROS.length} roteiros</Link></div>
+      <div className={s.grid}>{FEATURED.map((slug) => <RoteiroCard key={slug} r={getRoteiro(slug)!} />)}</div>
+    </section>
 
-        <div className="mx-auto max-w-7xl">
-          <nav aria-label="Navegação principal" className="flex items-center justify-between py-3">
-            <Link href="/" aria-label="NaBagagem — página inicial" className="flex items-center gap-3 font-black tracking-tight">
-              <span aria-hidden="true" className="flex h-10 w-10 items-center justify-center rounded-2xl bg-neutral-950 text-white">N</span>
-              NaBagagem
-            </Link>
-            <div className="flex items-center gap-1 sm:gap-2">
-              <Link href="/login" className="rounded-xl px-3 py-2 text-sm font-bold transition hover:bg-black/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 sm:px-4">Entrar</Link>
-              <Link href="/cadastro" className="rounded-xl bg-neutral-950 px-3 py-2 text-sm font-bold text-white shadow-lg shadow-black/10 transition hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 focus-visible:ring-offset-2 sm:px-4">Criar conta</Link>
-            </div>
-          </nav>
+    <section className={`${s.band} ${s.section}`}><div className={s.wrap}>
+      <div><h2>Quantos países cabem no seu passaporte?</h2><p>Marque por onde você já passou, descubra quanto do mundo conhece e desafie os amigos com a sua imagem. Leva um minuto e não pede cadastro.</p><Link href="/passaporte" className={s.secondary}>Montar meu passaporte</Link></div>
+      <div className={s.stamps} aria-hidden="true">{["BR", "JP", "PT", "AR", "IT", "PE", "FR", "MA"].map((c) => <span key={c}>{c}</span>)}</div>
+    </div></section>
 
-          <div id="conteudo" className="grid min-h-[72vh] items-center gap-12 py-16 lg:grid-cols-[1.05fr_.95fr]">
-            <div className="nbg-fade-up max-w-3xl">
-              <span className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/55 px-3 py-1.5 text-xs font-black uppercase tracking-[.2em] backdrop-blur">
-                <Sparkles aria-hidden="true" size={13} />
-                Seu próximo capítulo começa aqui
-              </span>
-              <h1 className="mt-6 text-5xl font-black leading-[.94] tracking-[-.055em] sm:text-7xl lg:text-[5.8rem]">Viajar é mais do que chegar.</h1>
-              <p className="mt-7 max-w-xl text-lg leading-8 text-neutral-600">O NaBagagem junta o planejamento e a memória da viagem em um só lugar — com mapas, roteiros, fotos, gastos, clima e uma comunidade feita para descobrir caminhos.</p>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <Link href="/cadastro" className="group rounded-2xl bg-neutral-950 px-6 py-4 text-center text-sm font-black text-white shadow-xl shadow-black/10 transition hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 focus-visible:ring-offset-2">
-                  Começar gratuitamente <ArrowRight aria-hidden="true" className="ml-1 inline-block transition-transform group-hover:translate-x-1" size={16} />
-                </Link>
-                <Link href="/descoberta" className="rounded-2xl border border-black/10 bg-white/65 px-6 py-4 text-center text-sm font-black backdrop-blur transition hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950">Ver como funciona →</Link>
-              </div>
-              <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-xs font-bold uppercase tracking-[.12em] text-neutral-400" aria-label="Recursos">
-                <span>Roteiros</span><span>Mapas</span><span>Memórias</span><span>Descoberta</span>
-              </div>
-            </div>
+    <section className={`${s.wrap} ${s.section} ${s.split}`}>
+      <div className={s.fan}><Poster slug="gramado-e-canela" /><Poster slug="cusco-e-machu-picchu" /><Poster slug="fernando-de-noronha" /></div>
+      <div><h2>Cinco perguntas, um destino</h2><p className={s.lead}>Mar ou montanha, casaco ou canga. Responda sem pensar muito e saia com um roteiro inteiro na mão.</p><Link href="/quiz" className={s.primary}>Fazer o quiz</Link></div>
+    </section>
 
-            <div className="relative nbg-float" aria-hidden="true">
-              <div className="relative mx-auto max-w-md rotate-2 rounded-[2.5rem] border border-black/10 bg-[#171717] p-3 shadow-2xl">
-                <div className="rounded-[2rem] bg-[#f8f7f3] p-5">
-                  <div className="flex items-center justify-between"><span className="text-xs font-black uppercase tracking-[.15em] text-neutral-400">Caderno de viagem</span><span className="rounded-full bg-neutral-950 px-2 py-1 text-[10px] font-bold text-white">NaBagagem</span></div>
-                  <div className="mt-5 h-64 overflow-hidden rounded-[1.5rem] bg-[radial-gradient(circle_at_35%_25%,#ded5c5,transparent_32%),linear-gradient(145deg,#c5bba8,#817b70)]"><div className="h-full w-full bg-[linear-gradient(115deg,transparent_45%,rgba(255,255,255,.22)_46%,transparent_48%)]" /></div>
-                  <p className="mt-5 text-xs font-bold uppercase tracking-[.15em] text-neutral-400">12 — 18 outubro</p><h2 className="mt-1 text-2xl font-black">Japão, pelo caminho</h2>
-                  <div className="mt-4 flex flex-wrap gap-2"><span className="rounded-full bg-neutral-100 px-3 py-1 text-xs font-semibold">Kyoto</span><span className="rounded-full bg-neutral-100 px-3 py-1 text-xs font-semibold">Nara</span><span className="rounded-full bg-neutral-100 px-3 py-1 text-xs font-semibold">Tokyo</span></div>
-                </div>
-              </div>
-              <div className="absolute -bottom-5 -left-4 rounded-2xl border border-black/10 bg-white/85 p-4 shadow-xl backdrop-blur"><p className="text-[10px] font-black uppercase tracking-[.15em] text-neutral-400">Descoberta</p><p className="mt-1 text-sm font-bold">“Alguém já fez esse caminho.”</p></div>
-            </div>
-          </div>
-        </div>
-      </section>
+    <section className={`${s.tools} ${s.section}`}><div className={s.wrap}>
+      <div className={s.head}><div><h2>Da ideia ao embarque, na mesma aba</h2><p>Quando o roteiro vira viagem, o resto já está no lugar.</p></div><Link href="/cadastro" className={s.primary}>Criar conta grátis</Link></div>
+      <ul className={s.toolList}>{TOOLS.map(([title, text]) => <li key={title}><h3>{title}</h3><p>{text}</p></li>)}</ul>
+    </div></section>
 
-      <section className="border-y border-black/10 bg-white px-5 py-20 sm:px-8" aria-labelledby="recursos-title">
-        <div className="mx-auto max-w-7xl">
-          <div className="max-w-2xl">
-            <p className="text-xs font-black uppercase tracking-[.18em] text-neutral-400">Uma plataforma para viajantes</p>
-            <h2 id="recursos-title" className="mt-3 text-4xl font-black tracking-tight sm:text-5xl">Menos rolagem. Mais caminho.</h2>
-            <p className="mt-4 text-neutral-500">Não queremos que sua viagem vire mais uma rede social. Queremos que o digital ajude você a viver, organizar e lembrar do que aconteceu.</p>
-          </div>
-          <div className="mt-10 grid gap-4 md:grid-cols-3">
-            {cards.map((c, i) => {
-              const Icon = c.icon;
-              return (
-                <article key={c.k} className="nbg-fade-up rounded-[2rem] border border-black/10 bg-[#f8f7f3] p-6 transition duration-500 hover:-translate-y-1 hover:shadow-xl" style={{ animationDelay: (i * 120) + "ms" }}>
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-black text-neutral-400">{c.k}</span>
-                    <Icon aria-hidden="true" size={21} className="text-neutral-500" />
-                  </div>
-                  <h3 className="mt-12 text-2xl font-black">{c.title}</h3>
-                  <p className="mt-3 text-sm leading-6 text-neutral-600">{c.text}</p>
-                </article>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      <section className="px-5 py-24 sm:px-8">
-        <div className="mx-auto max-w-5xl rounded-[2.5rem] bg-neutral-950 p-8 text-white shadow-2xl sm:p-14">
-          <p className="text-xs font-black uppercase tracking-[.18em] text-white/40">Sua bússola digital</p>
-          <h2 className="mt-4 max-w-3xl text-4xl font-black tracking-tight sm:text-6xl">Marque um destino. Encontre uma história.</h2>
-          <p className="mt-5 max-w-2xl leading-7 text-white/60">Quando você disser que quer conhecer Kyoto, Lisboa ou qualquer outro lugar, a descoberta pode mostrar roteiros públicos de pessoas que já passaram por lá.</p>
-          <Link href="/cadastro" className="mt-8 inline-flex rounded-2xl bg-white px-6 py-4 text-sm font-black text-neutral-950 transition hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-950">Entrar no NaBagagem</Link>
-        </div>
-      </section>
-
-      <footer className="border-t border-black/10 px-5 py-8 text-center text-xs font-semibold text-neutral-400">NaBagagem · planeje, viva, guarde.</footer>
-    </main>
-  );
+    <section className={`${s.wrap} ${s.section} ${s.faq}`}><h2>Antes de fechar a mala</h2><div>{FAQ.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></section>
+  </PublicShell>;
 }

@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
+import AccountPreferences from "./account-preferences";
+import DeleteAccount from "./delete-account";
 import NotificationPreferences from "./notification-preferences";
 import SiteHeader from "@/app/components/site-header";
 
@@ -35,7 +37,9 @@ export default async function SettingsPage() {
             </p>
           </Link>
 
+          <AccountPreferences />
           <NotificationPreferences />
+          <DeleteAccount />
         </div>
       </div>
     </main>

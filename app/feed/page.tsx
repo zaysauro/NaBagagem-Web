@@ -8,7 +8,7 @@ import TravelGallery from "@/app/feed/travel-gallery";
 
 type Media = { id: string; public_url: string };
 type Comment = {
-  id:string; user_id:string; body:string; approved:boolean; created_at:string;
+  id:string; user_id:string; body:string; approved:boolean; moderation_state?:string; created_at:string;
   profiles?: {display_name?:string; username?:string}|null;
 };
 type Trip = { id: string; title: string; start_date: string | null; end_date: string | null };
@@ -54,7 +54,8 @@ export default function FeedPage() {
   const [visibility,setVisibility]=useState("public");
   const [loading,setLoading]=useState(true);
   const [loadingMore,setLoadingMore]=useState(false);
-  const [page,setPage]=useState(0);
+  const [nextCursor,setNextCursor]=useState<string|null>(null);
+  const loadVersion=useRef(0);
   const [hasMore,setHasMore]=useState(false);
   const [message,setMessage]=useState("");
   const [pendingImages,setPendingImages]=useState<File[]>([]);
@@ -67,25 +68,27 @@ export default function FeedPage() {
   const fileRef=useRef<HTMLInputElement>(null);
 
   async function load(reset = true){
-    const targetPage = reset ? 0 : page + 1;
+    const version = ++loadVersion.current;
     if (!reset) setLoadingMore(true);
-    const r=await fetch("/api/feed?page="+targetPage+"&pageSize=20&source="+source,{cache:"no-store"});
-    const d=await r.json();
-    if(r.ok){
-      setPosts(current => reset ? (d.posts||[]) : [...current, ...(d.posts||[])]);
-      setPage(targetPage);
+    try {
+      const cursor = !reset && nextCursor ? "&cursor=" + encodeURIComponent(nextCursor) : "";
+      const r = await fetch("/api/feed?pageSize=20&source=" + source + cursor, { cache: "no-store" });
+      const d = await r.json();
+      if (version !== loadVersion.current) return;
+      if (!r.ok) throw new Error(d.error || "Não foi possível carregar o feed.");
+      setPosts(current => reset ? (d.posts || []) : Array.from(new Map([...current, ...(d.posts || [])].map(post => [post.id, post])).values()));
+      setNextCursor(d.nextCursor || null);
       setHasMore(!!d.hasMore);
-    } else setMessage(d.error||"Não foi possível carregar o feed.");
-    setLoading(false);
-    setLoadingMore(false);
+    } catch {
+      if (version === loadVersion.current) setMessage("Não foi possível carregar o feed. Tente novamente.");
+    } finally {
+      if (version === loadVersion.current) { setLoading(false); setLoadingMore(false); }
+    }
   }
 
   useEffect(()=>{
     load(true);
     fetch("/api/trips").then(async r=>{const d=await r.json();if(r.ok)setTrips(d.trips||[]);}).catch(()=>{});
-    const url=process.env.NEXT_PUBLIC_SUPABASE_URL;
-    const key=process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY||process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-    if(!url||!key)return;
     const supabase=createClient();
     const channel=supabase.channel("na-bagagem-feed")
       .on("postgres_changes",{event:"*",schema:"public",table:"feed_posts"},()=>load(true))
@@ -105,6 +108,7 @@ export default function FeedPage() {
     }
 
     setPublishing(true);
+    let pendingPostId: string | null = null;
     try {
       const r=await fetch("/api/feed",{
         method:"POST",
@@ -124,6 +128,7 @@ export default function FeedPage() {
         return;
       }
 
+      pendingPostId = d.post.id;
       const images=pendingImages.slice(0,5);
       for(let index=0; index<images.length; index++){
         const form=new FormData();
@@ -136,11 +141,12 @@ export default function FeedPage() {
         if(!upload.ok){
           // Do not leave a broken post behind when its photo upload fails.
           await fetch("/api/feed/"+encodeURIComponent(d.post.id),{method:"DELETE"}).catch(()=>{});
-          setMessage("Não foi possível enviar a foto "+(index+1)+". "+(result.error||"Verifique as permissões de mídia no Supabase e tente novamente."));
+          setMessage("Não foi possível enviar a foto "+(index+1)+". "+(result.error||"Verifique as permissões de mídia no Neon Storage e tente novamente."));
           return;
         }
       }
 
+      pendingPostId = null;
       setTitle("");
       setBody("");
       setVisibility("public");
@@ -150,6 +156,7 @@ export default function FeedPage() {
       await load(true);
       setMessage(images.length ? "Publicação com foto publicada com sucesso." : "Publicação publicada com sucesso.");
     } catch {
+      if (pendingPostId) await fetch("/api/feed/"+encodeURIComponent(pendingPostId),{method:"DELETE"}).catch(()=>{});
       setMessage("Não foi possível publicar agora. Verifique sua conexão e tente novamente.");
     } finally {
       setPublishing(false);
@@ -202,7 +209,7 @@ export default function FeedPage() {
   async function moderateComment(commentId:string,approved:boolean,postId:string){
     const r=await fetch("/api/feed/comments",{method:"PATCH",headers:{"Content-Type":"application/json"},
       body:JSON.stringify({comment_id:commentId,approved})});
-    if(r.ok)setPosts(x=>x.map(p=>p.id===postId?{...p,comments:p.comments.map(c=>c.id===commentId?{...c,approved}:c)}:p));
+    if(r.ok)setPosts(x=>x.map(p=>p.id===postId?{...p,comments:p.comments.map(c=>c.id===commentId?{...c,approved,moderation_state:approved?"approved":"hidden"}:c)}:p));
     else{const d=await r.json();setMessage(d.error||"Não foi possível moderar.");}
   }
 
@@ -233,7 +240,7 @@ export default function FeedPage() {
           ["following","Seguindo"],
           ["discover","Descobrir"]
         ] as const).map(([key,label])=>
-          <button key={key} type="button" onClick={()=>{setSource(key);setPage(0);setPosts([]);setLoading(true);}}
+          <button key={key} type="button" onClick={()=>{loadVersion.current++;setSource(key);setNextCursor(null);setPosts([]);setLoading(true);}}
             className={"shrink-0 rounded-full px-4 py-2 text-sm font-semibold transition "+(source===key?"bg-neutral-950 text-white":"border bg-white text-neutral-600 hover:bg-neutral-100")}>
             {label}
           </button>
@@ -297,9 +304,9 @@ export default function FeedPage() {
                 {p.comments.length>0&&<div className="mt-4 space-y-2 border-t pt-4">
                   {p.comments.map(c=><div key={c.id} className={"rounded-xl p-3 text-sm "+(c.approved?"bg-neutral-50":"border border-dashed bg-amber-50")}>
                     <div className="flex items-start justify-between gap-3">
-                      <div><b>{c.profiles?.display_name||"Viajante"}</b><p className="mt-1">{c.body}</p>{!c.approved&&<span className="text-xs text-amber-700">Aguardando aprovação</span>}</div>
+                      <div><b>{c.profiles?.display_name||"Viajante"}</b><p className="mt-1">{c.body}</p>{!c.approved&&<span className="text-xs text-amber-700">{c.moderation_state==="hidden"?"Comentário oculto":"Aguardando aprovação"}</span>}</div>
                       <div className="flex shrink-0 gap-2 text-xs">
-                        {p.user_id===c.user_id&&<button onClick={()=>moderateComment(c.id,!c.approved,p.id)} className="font-semibold">{c.approved?"Ocultar":"Aprovar"}</button>}
+                        {p.isMine&&<button onClick={()=>moderateComment(c.id,!c.approved,p.id)} className="font-semibold">{c.approved?"Ocultar":"Aprovar"}</button>}
                         <button onClick={()=>deleteComment(c.id,p.id)} className="text-red-600">Excluir</button>
                       </div>
                     </div>
