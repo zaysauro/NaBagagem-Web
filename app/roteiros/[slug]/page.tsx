@@ -6,6 +6,7 @@ import ShareBar from "@/app/components/public/share-bar";
 import { ROTEIROS, TAG_LABEL, getRoteiro } from "@/lib/content/roteiros";
 import { coverOf, dayPhoto, fotoPath } from "@/lib/content/fotos";
 import { absolute, breadcrumb, jsonLd, pageMeta } from "@/lib/site";
+import { LugarDeAnuncio } from "@/app/components/kumo";
 import UseRoteiro from "./use-roteiro";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -51,6 +52,7 @@ export default async function RoteiroPage({ params }: Props) {
           <p style={{ color: "var(--soft)" }}>Horários, ingressos e regras de entrada mudam. Confirme nos sites oficiais antes de viajar.</p>
         </aside>
       </div>
+      <LugarDeAnuncio nome="roteiro" margem="0 0 56px" />
       <section className={s.section} style={{ paddingTop: 0 }}><div className={s.head}><h2>Se você gostou deste</h2></div><div className={s.grid}>{related.map((x) => <RoteiroCard key={x.slug} r={x} />)}</div></section>
     </article>
   </PublicShell>;
