@@ -1,6 +1,7 @@
 import { PublicShell, RoteiroCard, publicStyles as s } from "@/app/components/public/shell";
 import { ROTEIROS, TAG_LABEL, type Tag } from "@/lib/content/roteiros";
 import { absolute, breadcrumb, jsonLd, pageMeta } from "@/lib/site";
+import { LugarDeAnuncio } from "@/app/components/kumo";
 import RoteiroFilter from "./roteiro-filter";
 
 export const metadata = pageMeta({ title: "Roteiros de viagem prontos, dia a dia", description: `${ROTEIROS.length} roteiros de viagem gratuitos com programação por dia, melhor época, dicas e lista de mala: Rio, Noronha, Buenos Aires, Lisboa, Japão e mais.`, path: "/roteiros", image: "/og?t=home" });
@@ -13,5 +14,6 @@ export default function RoteirosPage() {
     <RoteiroFilter filters={[["brasil", "Brasil"], ["exterior", "Exterior"], ...TAGS.map((t) => [t, TAG_LABEL[t]] as [string, string])]} keys={ROTEIROS.map((r) => [r.zone === "brasil" ? "brasil" : "exterior", ...r.tags])}>
       {ROTEIROS.map((r) => <RoteiroCard key={r.slug} r={r} as="h2" />)}
     </RoteiroFilter>
+    <LugarDeAnuncio nome="lista" margem="48px 0 0" />
   </div></PublicShell>;
 }
