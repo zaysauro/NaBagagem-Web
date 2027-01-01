@@ -2,53 +2,74 @@
 
 # 🧳 NaBagagem
 
-### Plan your trips, map every stop, and share the journey.
+### Roteiros de viagem prontos, dia a dia, e um lugar para planejar e guardar as suas viagens.
 
-The web version of **NaBagagem**, a travel planner and social travel journal, rebuilt from the original iOS app.
+[![Abrir o site](https://img.shields.io/badge/▶_Abrir_o_site-nasbagagens.sistemakumo.com.br-0a6b58?style=for-the-badge)](https://nasbagagens.sistemakumo.com.br)
 
-[![Live](https://img.shields.io/badge/▶_Open_the_app-nabagagemweb.vercel.app-0EA5E9?style=for-the-badge)](https://nabagagemweb.vercel.app)
-
-[![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs)](https://nextjs.org)
+[![Quality](https://github.com/zaysauro/NaBagagem-Web/actions/workflows/quality.yml/badge.svg)](https://github.com/zaysauro/NaBagagem-Web/actions/workflows/quality.yml)
+[![Next.js](https://img.shields.io/badge/Next.js_16-000000?style=flat-square&logo=nextdotjs)](https://nextjs.org)
 [![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)](tsconfig.json)
-[![Tailwind](https://img.shields.io/badge/Tailwind-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
-[![Supabase](https://img.shields.io/badge/Supabase-Auth_·_Postgres_·_Storage-3ECF8E?style=flat-square&logo=supabase&logoColor=white)](supabase/migrations)
-[![PWA](https://img.shields.io/badge/PWA-installable-5A0FC8?style=flat-square&logo=pwa)](public/manifest.webmanifest)
+[![Neon](https://img.shields.io/badge/Neon-Postgres_·_Auth_·_Storage-00E599?style=flat-square&logo=postgresql&logoColor=white)](db/migrations)
 
 </div>
 
----
+## O problema
 
-## ✨ What's inside
+Quem planeja uma viagem junta dezenas de abas, mensagens e planilhas. O NaBagagem entrega um roteiro pronto, que qualquer pessoa lê sem cadastro, e um espaço para adaptá-lo e viajar com ele.
 
-- ✈️ **Trips:** create trips, add events and stops to each one, and import existing itineraries
-- 🗺️ **Interactive map:** geocoding, places and routes between stops
-- 💱 **Currency conversion** for your destinations
-- 🌍 **Discover:** find places and inspiration
-- 📰 **Social feed:** posts, photos, likes, comments and bookmarks
-- 👤 **Public profiles** (`/perfil/[username]`) and shareable trip links
-- 🔎 **Search** and ⭐ **Favorites**
-- ⚙️ **Settings:** profile editing and notification preferences
-- 📲 **Installable PWA** with a service worker
+## O que tem
 
-## 🧱 Architecture
+**Sem conta**
+- 14 roteiros dia a dia, no Brasil e no exterior, com melhor época, dicas e lista de mala
+- Quiz de perfil de viagem, passaporte de países e busca de lugares
+- Compartilhamento por link, WhatsApp, imagem de story e QR code
+- Fotos reais, com autor e licença em [`/creditos`](https://nasbagagens.sistemakumo.com.br/creditos)
 
-- **Next.js App Router + TypeScript**, with **Supabase SSR** for secure auth
-- **Postgres with Row Level Security**, managed by SQL migrations in `supabase/migrations`
-- **Supabase Storage** for images, **Vercel** for deploys
-- API routes for trips, feed, places, geocoding, routing, currency and discovery
+**Com conta**
+- Viagens com roteiro, mapa, despesas, checklist, malas, fotos e documentos privados
+- Convite de participantes com papéis de dono, editor e leitor
+- Feed, perfis públicos, favoritos, denúncias e exclusão da conta
 
-> This is a web rebuild of the product. The Swift code of the original iOS app is used as a functional and visual reference, not converted line by line.
+## Situação
 
-## 🚀 Run locally
+O site público está no ar. A área logada tem testes automáticos, mas os fluxos com conta real ainda não foram validados em produção. As páginas de privacidade e termos só aparecem depois que os dados do responsável forem preenchidos.
+
+## Arquitetura
+
+| Parte | Onde |
+|---|---|
+| Páginas e APIs | Next.js App Router, em `app/` |
+| Roteiros, quiz e créditos das fotos | `lib/content/` |
+| Login, banco e arquivos | Neon, em `lib/neon/` |
+| Esquema e regras por linha (RLS) | `db/migrations/` |
+| Imagens de compartilhamento | `app/og/route.tsx` |
+| Limpeza diária de arquivos | `app/api/cron/storage-cleanup` |
+
+`supabase/` guarda as migrations antigas, só como histórico. O código não usa mais o Supabase. Os documentos em `docs/` são retratos datados da migração.
+
+## Rodar localmente
+
+Requer Node 24.
 
 ```bash
-cp .env.example .env.local   # add your Supabase project credentials
-npm install
+cp .env.example .env.local   # preencha com uma branch de desenvolvimento do Neon
+npm ci
 npm run dev
 ```
 
-<div align="center">
+As páginas públicas abrem sem banco. Login e viagens precisam das variáveis do Neon.
 
-**Travel lover? ⭐ Star NaBagagem and pack it for your next trip.**
+```bash
+npm test && npm run lint && npm run typecheck
+npm run build && npm run test:e2e
+```
 
-</div>
+## Próximos passos
+
+1. Validar cadastro, login e exclusão com conta real
+2. Publicar privacidade e termos
+3. Novos roteiros, escolhidos pelo que as pessoas procuram
+
+---
+
+Um projeto do [Sistema Kumo](https://www.sistemakumo.com.br). Refeito a partir do [app iOS](https://github.com/zaysauro/NaBagagem-Swift).
